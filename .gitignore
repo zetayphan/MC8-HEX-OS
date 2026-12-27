@@ -6,3 +6,5 @@ __pycache__/
 *.iso
 *.exe
 *.zip
+/solo17plus/out/
+/MC8_R17_Plus_OS_Source/build/

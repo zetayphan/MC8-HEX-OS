@@ -1,0 +1,218 @@
+/* Reuse the VXi11 conversation, archive, provider confirmation and
+   action handlers. The original R17 quick picks are presentation only. */
+static unsigned classic_shelf17(int x,int y,int w,int h,int px,int py,int age,int count){
+    static const char *const tags[]={"Find files","Diagnostics","Open Paint?","Save chat","Resume"};
+    int paint=px<0,offer=age==0?vxi_offer17():0;
+    int strip=h>=285?50:36;
+    if(h<295&&!offer&&!vx_sheet17)return strip;
+
+    if(vx_sheet17||offer){
+        /* A confirmed Generate ASM draft needs R19's development view. */
+        if(!vx_sheet17&&offer==VX_CONFIRM_CODE19&&vx_inside15(px,py,12,strip,126,30)){
+            if(vxi_confirm19()==2){
+                r17_setextra(1);
+                system_center15(6);
+                gui_notify14("Created an ASM draft. Choose Step or Run when ready.",1);
+            }else gui_notify14("No change. Check available storage and try again.",0);
+            return strip+40;
+        }
+        return vx_shelf17(x,y,w,h,px,py,age,count);
+    }
+    for(int i=0;i<5;i++){
+        int l=12+(w-18)*i/5,bw=12+(w-18)*(i+1)/5-l-6;
+        int ok=i!=3||count>0;
+        if(paint)gui_button14(x+l,y+strip,bw,30,tags[i],!ok?MUTE:i>=3?MINT:0xc5b5ff,
+                               !ok?0x162338:i>=3?0x174244:0x323459);
+        else if(ok&&vx_inside15(px,py,l,strip,bw,30)){
+            if(i<3)ai_command(i==0?"ask Find files":i==1?"ask Explain diagnostics":"ask Open Paint");
+            else if(i==3)vx_sheet17=1;
+            else{
+                vx_history_id17=vxi_archive17(0);
+                if(vx_history_id17)vx_sheet17=2;
+                else gui_notify14("No saved chat. Ask a question and choose Save chat.",0);
+            }
+        }
+    }
+    return strip+40;
+}
+static void classic_vxi_panel(int x,int y,int w,int h,int px,int py){
+    static const char *const picks[]={"Memory","Disk","M12","Shortcuts","Math"};
+    static const char *const ask[]={"ask How much memory is in use?","ask Is my data disk ready?",
+        "ask What is the M12 status?","ask System Center shortcuts","ask What is 7 times (3 + 2)?"};
+    static const char *const nav[]={"Older","Newer","Clear"};
+    static unsigned age;
+    static int page;
+    static const struct vxi_turn15 *last,*saved_turn;
+    static unsigned revision;
+    static char saved[MC_NAME+48];
+    static uint64_t saved_until;
+    int paint=px<0;
+    const unsigned bg=0x10192c,card=0x192841,button=0x243956,lilac=0xc5b5ff;
+    if(w<430||h<236){
+        if(paint&&w>156&&h>26)vx_center15(x,y+h/2-7,w,"Expand for VXi9",MUTE,bg);
+        return;
+    }
+    int strip=h>=285?50:36,large=h>=395;
+    unsigned count=vxi_count15();
+    if(last!=vxi_turn15(0)||(count&&age>=count)||revision!=vxi_revision17()){
+        vx_sheet17=0;revision=vxi_revision17();
+        age=0;page=0;last=vxi_turn15(0);saved_turn=0;
+    }
+    const struct vxi_turn15 *turn=vxi_turn15(age);
+    if(paint){
+        rect(x,y,w,h,bg);
+        text(x+16,y+strip/2-7,"VXi9",2,lilac);
+        if(w>=555)gui_text14(x+96,y+strip/2-7,"On-device default",MUTE,bg);
+        if(w>=740){
+            const char *ans=vxi_ans16();
+            if(*ans){
+                gui_text14(x+260,y+strip/2-7,"ans =",lilac,bg);
+                vx_preview15(x+308,y+strip/2-7,ans,clamp((w-614)/8,1,32),MINT,bg);
+            }else gui_text14(x+260,y+strip/2-7,"Session history",MUTE,bg);
+        }
+        if(count&&w>=378){
+            number(x+w-289,y+strip/2-4,count-age,1,PAPER);
+            text(x+w-270,y+strip/2-4,"/",1,MUTE);
+            number(x+w-258,y+strip/2-4,count,1,MUTE);
+        }
+    }
+    for(int i=0;i<3;i++){
+        int l=w-228+74*i,t=strip/2-13;
+        int enabled=i==0?age+1<count:i==1?age!=0:count!=0;
+        if(paint)gui_button14(x+l,y+t,68,26,nav[i],enabled?(i==2?AMBER:PAPER):MUTE,enabled?button:0x162338);
+        else if(enabled&&vx_inside15(px,py,l,t,68,26)){
+            vx_sheet17=0;
+            if(i==0)age++;else if(i==1)age--;else{vxi_clear15();age=0;last=saved_turn=0;}
+            page=0;dashboard();return;
+        }
+    }
+    strip=classic_shelf17(x,y,w,h,px,py,age,count);
+    if(!paint&&(py<strip||vx_sheet17))return;
+    for(int i=0;i<5;i++){
+        int l=12+(w-18)*i/5,bw=12+(w-18)*(i+1)/5-l-6;
+        if(paint)gui_button14(x+l,y+h-84,bw,28,picks[i],ICE,button);
+        else if(vx_inside15(px,py,l,h-84,bw,28)){
+            ai_command(ask[i]);age=0;page=0;dashboard();return;
+        }
+    }
+    /* Keep Ask centered. The other controls inspect the current M12
+       snapshot or save the displayed exchange, including an older turn. */
+    int side=(w-36)/4,right=w-side-12;
+    if(paint){
+        gui_button14(x+12,y+h-48,side,36,w<490?"Changes":"M12 changes",lilac,0x323459);
+        gui_button14(x+18+side,y+h-48,w-36-2*side,36,"+   Ask VXi9",0x0c2430,MINT);
+        gui_button14(x+right,y+h-48,side,36,"Save Q&A",turn?MINT:MUTE,turn?0x174244:0x162338);
+    }else if(vx_inside15(px,py,12,h-48,side,36)){
+        ai_command("ask What changed in M12 since the snapshot?");
+        age=0;page=0;dashboard();return;
+    }else if(vx_inside15(px,py,18+side,h-48,w-36-2*side,36)){
+        gui_event14(D_ASK);return;
+    }else if(turn&&vx_inside15(px,py,right,h-48,side,36)){
+        const char *path=vxi_save16(age);
+        if(path){
+            int n=0;
+            const char *tip=" in RAM. Choose Save disk to keep it.";
+            while(*path)saved[n++]=*path++;
+            while(*tip)saved[n++]=*tip++;
+            saved[n]=0;
+            saved_turn=turn;saved_until=timer_ticks+400;
+        }else gui_notify14("Could not save. Check free file records.",0);
+        return;
+    }
+    int top=y+strip,bh=h-94-strip,bw=w-24;
+    if(paint)rect(x+12,top,bw,bh,card);
+    if(!turn){
+        if(!paint)return;
+        int mid=top+bh/2;
+        if(bh>=166){
+            /* Concentric diamond formed by offset pairs of guest pixels. */
+            for(int j=-4;j<=4;j++){
+                int a=4-(j<0?-j:j);
+                rect(x+w/2-3-6*a,mid-44+j*6,5,5,lilac);
+                rect(x+w/2-3+6*a,mid-44+j*6,5,5,MINT);
+            }
+            rect(x+w/2-5,mid-46,9,9,ICE);
+        }
+        int ty=mid+(bh>=166?-3:-19);
+        text(x+(w-22*12)/2,ty,"What would you like to",2,PAPER);
+        text(x+(w-6*12)/2,ty+20,"check?",2,PAPER);
+        if(bh>=118)vx_center15(x+12,ty+48,bw,"Choose a topic or ask a question.",MUTE,card);
+        if(bh>=296&&w>642){
+            vx_center15(x+12,ty+82,bw,"Open Calendar     /     Find text trip     /     Summarize notes.txt",ICE,card);
+            vx_center15(x+12,ty+106,bw,"App requests always ask for your confirmation.",MUTE,card);
+        }
+        if(large)vx_center15(x+12,top+bh-30,bw,
+            w>600?"Try Find files, Summarize notes.txt or M12 node 63.":"Try 7*(3+2), then ans*2.",lilac,card);
+        return;
+    }
+    int cols=clamp((bw-34)/8,1,160);
+    int lines=vx_lines15(0,0,cols,turn->question,0,0,0,0,0);
+    int answers=vx_lines15(0,0,cols,turn->answer,0,0,0,0,0);
+    /* Show both the question and source on each page. In compact windows,
+       page the question and full answer as one stream with a fixed source. */
+    int available=(bh-34)/18;
+    int spacious=available>=lines+4;
+    int per=spacious?available-lines-3:available;
+    if(per<1)per=1;
+    int total=spacious?answers:answers+lines;
+    int pages=(total+per-1)/per;
+    if(page>=pages)page=0;
+    if(paint){
+        rect(x+12,top,3,bh,lilac);
+        int just_saved=saved_turn==turn&&timer_ticks<saved_until;
+        if(just_saved&&w<730){
+            int limit=(w-(pages>1?166:52))/8;
+            vx_preview15(x+28,top+7,saved,limit,MINT,card);
+        }else{
+            gui_text14(x+28,top+7,turn->source,lilac,card);
+            if(just_saved)gui_text14(x+179,top+7,saved,MINT,card);
+            else if(w>=570&&age==0&&*vxi_ans16()&&str_eq(turn->source,"Calculator"))
+                gui_text14(x+158,top+7,"Try ans*2 to use this result",MUTE,card);
+            else if(w>=680&&(str_eq(turn->source,"M14 changes")||str_eq(turn->source,"M14 snapshot")||
+                             str_eq(turn->source,"M14 node")||str_eq(turn->source,"M14 analysis")))
+                gui_text14(x+158,top+7,"M14 node = M12 row x 32 + column (both 0-7)",MUTE,card);
+        }
+    }
+    if(pages>1){
+        for(int i=0;i<2;i++){
+            int l=w-130+58*i,enabled=i?page+1<pages:page>0;
+            if(paint)gui_button14(x+l,top+3,52,22,i?"More":"Back",enabled?MINT:MUTE,button);
+            else if(enabled&&vx_inside15(px,py,l,strip+3,52,22)){
+                page+=i?1:-1;dashboard();return;
+            }
+        }
+    }
+    /* Use extra space for selectable earlier turns. Keep pagination for
+       a long reply independent of the scroll position in session history. */
+    if(spacious&&pages==1&&age+1<count){
+        int row=strip+90+18*(lines+answers);
+        if(row+78<=strip+bh){
+            if(paint)gui_text14(x+28,y+row,"EARLIER QUESTIONS",MUTE,card);
+            row+=22;
+            for(unsigned i=age+1;i<count&&row+56<=strip+bh;i++,row+=56){
+                const struct vxi_turn15 *previous=vxi_turn15(i);
+                if(!paint&&vx_inside15(px,py,24,row,w-48,50)){
+                    age=i;page=0;dashboard();return;
+                }
+                if(!paint)continue;
+                rect(x+24,y+row,w-48,50,bg);
+                int n=clamp((w-104)/8,1,160);
+                vx_preview15(x+36,y+row+7,previous->question,n,ICE,bg);
+                vx_preview15(x+36,y+row+27,previous->answer,n,MUTE,bg);
+                gui_text14(x+w-46,y+row+18,">",lilac,bg);
+            }
+        }
+    }
+    if(!paint)return;
+    int first=page*per;
+    if(spacious){
+        gui_text14(x+28,top+34,"YOU",MUTE,card);
+        vx_lines15(x+28,top+54,cols,turn->question,0,lines,1,ICE,card);
+        int a=top+54+18*lines;
+        rect(x+28,a+4,bw-32,1,0x385074);
+        vx_lines15(x+28,a+20,cols,turn->answer,first,per,1,PAPER,card);
+    }else{
+        vx_lines15(x+28,top+29,cols,turn->question,first,per,1,ICE,card);
+        vx_lines15(x+28,top+29,cols,turn->answer,first-lines,per,1,PAPER,card);
+    }
+}

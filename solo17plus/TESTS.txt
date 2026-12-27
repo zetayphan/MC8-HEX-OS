@@ -1,0 +1,196 @@
+MC-8 R17 Plus Solo VM    /    Windows x64    /    December 27, 2026
+
+Release checks
+--------------
+
+The Windows executable was cross-built on Linux. The guest ran through a
+Linux test adapter with simulated Windows calls, PS/2 input, disposable
+volumes and an artificial clock. Disk imports were exercised with original
+R17 and R19 adapters. Direct2D used a mock. The companion used a local
+server and a JavaScript test harness.
+
+Still unverified on real devices
+---------------------------------
+
+* Windows 11 launch, focus, suspend, DPI, GPU display and device loss
+* File pickers, clipboard, microphone, audio devices and Windows DPAPI
+* Real phone use in Termux and Android browsers
+* Live OpenAI, Hugging Face and Ollama service compatibility
+
+This executable is unsigned. Use backups for important files. The
+integration tests do not constitute a security audit.
+
+Classic desktop comparison
+--------------------------
+
+Fresh R17 and Plus guests received the same actions at 1024 x 768 with
+a fixed clock. Changed pixels cover the capacity text on Home, guest
+memory and disk figures, recovery guidance and Quick Find details.
+The counts refer to those initial captures only.
+
+Home            376 changed pixels out of 786432
+F1              228 changed pixels out of 786432
+F2                0 changed pixels out of 786432
+F3              206 changed pixels out of 786432
+F4                0 changed pixels out of 786432
+F5                0 changed pixels out of 786432
+F6                0 changed pixels out of 786432
+F7                0 changed pixels out of 786432
+F8                0 changed pixels out of 786432
+F9                0 changed pixels out of 786432
+F10               0 changed pixels out of 786432
+F11             596 changed pixels out of 786432
+F12            1657 changed pixels out of 786432
+VXi9              0 changed pixels out of 786432
+Quick Find      308 changed pixels out of 786432
+
+Automated results
+-----------------
+
+PASS all twelve System Center tabs via PS/2 F1-F12 and mouse, distinct views, one window and VXi9 reuse
+PASS M12 node 63 channel 15, 4112-byte run and all 1024 CSV rows across chained X8 records
+PASS VXi11 live M12 readings and signed channel changes, calculator follow-up, Save Q&A and explicit chat archive
+PASS M12 and M14 node mapping, shared channels, and bounds
+PASS Studio reads the original 4096-byte subset and full 131072-byte grid
+PASS cold restart, confirmed M12 restore, VXi9 verification, chat resume and new arithmetic
+PASS both badges, Ctrl+Alt+R, Quick Find, shared top bar, widget opt-in and exact F8 and Home return
+PASS classic VXi pin confirmation, restore, cancellation and forget
+PASS classic VXi Generate ASM to advanced F7, 8 M14 ticks, no overwrite
+PASS direct boot, real 1024 x 768 guest framebuffer, original X8 blank hash
+PASS desktop menu shortcuts, dialog cancel, duplicate prevention, typing, Add note and X8 cold restart
+PASS guest app maps before and after the guarded workflow and 30 peer checks
+PASS six desktop applications, transfer of 512 cells, calculations, HXS, RTC, VXi8 inference
+PASS R19 PS/2 direct editing, selection, clipboard across Lite/Terminal/Nexus, undo, redo, save, run and debugger
+PASS R19 X8 files for draft/cache, Studio history, Lab sweep, Nexus pauses/settings and Omniverse 6D study
+PASS 40-window R19 desktop and unsaved document restored from an X8 session across a cold restart
+PASS vmprobe 17/17, selftest 30/30, 32 jobs, ELF64 demo
+PASS mouse travel, press, release, PS/2 scan codes, Alt shortcuts, independent windows
+PASS verified backup, persistent saved state and two cold restarts
+PASS X8 SHA-256 verification, raw DEFLATE and timeline reconstruction
+PASS R19 snapshot fallback after damage to newer test record
+PASS disk lock and preservation of wrong-size files
+PASS X8 adjacent clone, X7 two-slot import, invalid source, cancel, decline and source preservation
+PASS legacy R8 and Solo R8/R12 through R18 profile imports, priority, independent saves and cold restarts
+PASS guest soak routine, 361 samples across one simulated hour, synthetic clock
+PASS R17 to R17 Plus import cancel and consent. Two X7 slots migrated byte-for-byte, both cold restarts, source unchanged.
+PASS 22 commits, 20 rotating points, independent raw DEFLATE and digest checks, 48 inherited blocks.
+PASS restore cancellation, recovery of oldest delta on page 7, byte-exact safety backup and restart.
+PASS bad latest slot rejected, previous verified X8 generation selected, damaged image preserved.
+PASS F12 Compare saved an individual old revision under recovered/ while keeping the current text.
+PASS R19 X8 Personal disk import, cancellation, byte-identical M14 run, independent cold save
+PASS all twelve System Center tabs via PS/2 F1-F12 and mouse, distinct views, one window and VXi11 reuse
+PASS M14 node 511 channel 63, 131856-byte run and all 32768 CSV rows across chained X8 records
+PASS VXi11 live M14 readings and signed channel changes, calculator follow-up, Save Q&A and explicit chat archive
+PASS cold restart, confirmed M14 restore, VXi11 verification, chat resume and new arithmetic
+PASS explicit Ctrl+Shift+C and Ctrl+Shift+V through the Windows clipboard adapter
+PASS Studio to M14, Workbench execution, confirmed Lab transfer, Nexus plot and 8-row CSV
+PASS Step on a live editor draft, signed and unsigned output, invalid M14 address refused
+PASS resident guest program pause, resume, confirmed stop and task list
+PASS all four framebuffer sizes, 128 MiB guest pool selection and 17 VM probes after the change
+PASS project creation, breakpoint before line 3, continue, CSV into project and disk save
+PASS cold reopen, multiple source tabs and per-folder file creation
+PASS editor draft, refused zero divisor and bitwise OR
+PASS graphical MCA2 package creation, installation, run, report and one-report resource cap
+PASS Remix updated installed app to version 2, changed scale and preserved original
+PASS M14 delta service gating, adjacent channel read and rejection of invalid plot limit
+PASS Home accents, drag, resizing, per-desktop layouts, dock compatibility and cold start
+PASS optional memory, cancelled request, pin question and answer, cold start, keyword recall and clearing pins
+PASS bounded ASM generation with review, cancellation, no overwrite, Studio cell input, M14 address 32767 and F7 execution
+PASS invalid operand diagnosis, cross-app experiment advice, offline troubleshooting and confirmed 3-destination plan
+PASS compiled VXi11 guide, 120 original help sequences verified in 333.0 ms on Linux
+PASS session permission switches, blocked file picker, blocked guest adapter and denied provider request
+PASS clipboard denial on a previously populated host clipboard
+PASS F10 substring search and filtered log export
+PASS integrity check, 256 to 320 MiB expansion, independent Workshop disk, switch back and refusal of Vault without DPAPI
+PASS named local account creation, separate X8 file tree, returning to original account
+PASS persistent PIN creation, failed unlock, successful unlock and VM probes
+PASS delayed dock thumbnail and dismissal on mouse leave
+PASS F8 binary run exported through F2 with all 131856 bytes intact
+PASS JS handler simulation for editor, local storage, file limits, heatmap selection, 32768 exact CSV words and corruption rejection
+PASS loopback, three static assets, blocked paths, no uploads, Host and content policies
+PASS VXi11 file content search, local summary, diagnostic help, unknown and multi-target rejection, preview cancel and confirm.
+PASS VXi11 node 511, channel 63, invalid-node rejection, peak analysis and multi-record chat serialization.
+PASS VXi11 multi-record cold restart, two non-overwriting archives and selection of prior saved conversation.
+PASS search saved chats, choose a matching archive and confirm resume
+PASS draft scan, workspace context, guide inference, M14 analysis and confirmed three-view plan
+PASS no provider contact at startup, during ordinary chat, on help, invalid model, or cancellation
+PASS one approved local request, escaped prompt only, split reply parsing and no action from returned text
+PASS server unavailable, redirect rejection and missing model recovery
+PASS provider 1 HTTPS path, masked key, consent, no disk secret and response.
+PASS provider 2 HTTPS path, masked key, consent, no disk secret and response.
+PASS credential refusal and response redaction
+PASS F2 import, folder drag, Bin, restore and byte-identical 64,000-byte export across two cold restarts
+PASS transfer test 0 bytes 0
+PASS transfer test 1 bytes 10
+PASS transfer test 2 bytes 7
+PASS transfer test 3 bytes 8192000
+PASS transfer test 4 bytes 8192001
+PASS transfer test 5 bytes 4
+PASS Windows multi-file picker, Select, guest ZIP creation and Windows export with verified Store and DEFLATE contents
+PASS content search across an 8 KiB boundary after cold restart
+PASS R19 ZIP extraction, file type preference via Open with and Save disk
+PASS Python ZIP import, directory and name normalization, split pane drag-to-copy
+PASS invalid archive names and traversal rejected without partial writes
+PASS App Center, converter, optional report grant, cold reopen and removal cancellation
+PASS F2 package import, ID-preserving update and removal keeping reports and the source package
+PASS M14 read permission enforced separately from writing reports
+PASS invalid zero-divisor package rejected
+PASS 22 saves, 20 rotating checkpoints, cancel, page 7 restore, exact safety image and generation 23
+PASS rejected invalid checkpoints and F6 recreated a missing or damaged point without changing the disk
+PASS cold boot checked both commits, recovered generation 22 and left the damaged image untouched
+PASS F12 compared changed and missing files, kept both text versions, copied a split binary twice byte-for-byte
+PASS timed save of dirty drafts, skipped idle intervals, restart retained autosave, disabled autosave left a new draft unsaved
+PASS 2-minute and 5-minute intervals included late edits on the first save
+PASS F4 session restore reopened VXi11 and all four windows
+PASS Home drag and drop, scene change, three desks, per-desk layout and cold launch of newly pinned Notes
+PASS F4 desktop name, folder shortcut, theme, scene pause, widget size, taskbar and 1280 x 800 across cold restart
+PASS M14 independent 16x32 reference, all 64 channels, 1048576 fixed-point words, signed differences and isolated self-test
+PASS 8192-point history wrap, five playback speeds, pause, rewind and branch
+PASS R16 and R17 grids migrate with exact register and tick preservation and zero extensions
+PASS M13 binary and link migration into M14
+PASS directed coupling, independent lockstep control, swapping and rewind, update, removal and capacity
+PASS three distinct controls, sequenced pulses, magnitude break and compressed history
+PASS M14 run and edge replay, corruption and format rejection, non-destructive comparison
+PASS M14 toolbar, 3D picking and rotation, link, A/B, anomaly focus, 128 chained slots, draft protection, restore, compare, CSV and panel bounds
+PASS JS handler simulation for editor, local storage, file limits, heatmap selection, 32768 exact CSV words and corruption rejection
+PASS loopback, three static assets, blocked paths, no uploads, Host and content policies
+PASS Microsoft x64 ABI via Linux GCC call adapters, UTF-16 and seven-argument calls
+PASS GUI PE, checksum with odd-length data, imports, IAT thunks, resources and relocation simulation
+PASS mixed objects, dead imports, 4096 relocated table entries, 512 MiB BSS, 32 MiB stack
+PASS malformed frames and unsupported destination port
+PASS configured DNS, ARP, TCP, 130037 outgoing and 220191 incoming bytes, window reopening and server FIN
+PASS intranet direct address, port 443 stream and client-initiated FIN
+PASS guest adapter restart, on-link ARP and second transfer
+PASS loopback only normal transfers
+PASS malformed frames and unsupported destination port
+PASS configured DNS, ARP, TCP, 130037 outgoing and 220191 incoming bytes, window reopening and server FIN
+PASS intranet direct address, port 443 stream and client-initiated FIN
+PASS guest adapter restart, on-link ARP and second transfer
+PASS loopback only forced short transfers of 71 bytes
+PASS Win64 stereo PCM queue, 1024 buffers with split mono loopback reads, no input before capture, reset and close
+PASS stereo-only input fallback, downmix and short output frames without stale tail
+PASS unavailable endpoints, rejected capture, prepare/queue errors, malformed frame, recovery and full-duplex teardown
+PASS resolution changes, centered image, edge mapping and clipped pointer at 768 display sizes
+PASS simulated Solo window, 2996 aspect fits, centered BGRA, scaling, margins, mouse capture and release, wheel, extended keyboard, Alt shortcuts and focus loss
+PASS R19 Apps menu for six workspaces, editor scan codes, clipboard, save, run, navigation, step, undo, redo, breakpoint and help shortcuts
+PASS Desktop menu, VM disk save, all thirteen guest shortcuts, modifier release, focus recovery and modal command blocking
+PASS simulated Solo lifecycle, full screen, backup accept/cancel, Alt+F4 cancel, async stop and join, worker exit while minimized without input
+Direct2D mock passed: creation, update, resize, scaling, failure fallback, retry and shutdown
+PASS Solo startup samples and stereo routing, no capture at boot
+PASS Solo PS/2 controls, test signal, WAV playback, mute and unmute, 96000 exact input samples, X8 commit
+PASS Solo cold restart and recorded WAV replay, unavailable microphone reported without saving input
+PASS  HTTP guest DNS, GET, chunked HTML and title, find, link, save and offline reopen
+PASS TLS rejected before HTTP request, Untrusted certificate
+PASS explicit relative redirect, fragment removal and HTTPS downgrade refusal
+PASS  TLSv1.3 guest DNS, GET, chunked HTML and title, find, link, save and offline reopen
+PASS  TLSv1.2 guest DNS, GET, chunked HTML and title
+PASS TLS rejected before HTTP request, Certificate name mismatch
+PASS RSA TLSv1.2 guest DNS, GET, chunked HTML and title
+PASS direct WAV, audio src and nested source links, no automatic fetch or playback
+PASS chunked 288044-byte WAV, web go 1, explicit play, pause and resume, mixed PCM and exact X8 save
+PASS offline browser reopen and sample-identical WAV replay after restart
+PASS loopback HTTPS with test CA, HTML audio src, MP3 download, stereo decode, rate conversion and exact X8 save
+PASS release Windows x64 GUI, ASLR, NX, checksum, no overlay, 32 MiB stack, manifest and VXi11 checkpoint
+PASS 6862 relocations, 143 Windows imports across twelve DLLs, no privileged board I/O instructions detected
+
+SHA-256  d67cad51cfb86f3822523356ac11593fcfab99c995c172b070e623714e5a9156  MC8_R17_Plus_Solo.exe

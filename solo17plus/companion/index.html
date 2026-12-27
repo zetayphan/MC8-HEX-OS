@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1221">
+<title>MC-8 Companion · R17 Plus</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <path d="M9 3h16l7 14-7 14H9L2 17Z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M14 14h6v6h-6z" fill="currentColor"/>
+  </svg>
+  <strong>MC-8 <span>Companion</span></strong><b>R17 Plus</b>
+  <button id="theme" class="icon" aria-label="Toggle light or dark theme">☼</button>
+</header>
+<nav aria-label="Views">
+  <button id="notes" aria-pressed="true">Editor</button>
+  <button id="chip" aria-pressed="false">M14 lab</button>
+  <button id="shelf" aria-pressed="false">Library</button>
+</nav>
+<div class="intro">
+  <div><small>ON THIS DEVICE</small><h1 id="title">Text workspace</h1></div>
+  <button id="pick" class="mint">Open file</button>
+  <input hidden type="file" id="file" accept=".txt,.asm,.md,.csv,.bin,.json,.hex,text/*">
+</div>
+<p id="status" role="status" aria-live="polite">Open an F2 export or start typing below.</p>
+<main id="edit">
+  <section>
+    <div class="row"><label for="name">File</label><input id="name" value="notes.txt" autocomplete="off" maxlength="48" spellcheck="false"></div>
+    <textarea aria-label="Text editor" id="body" maxlength="262144" placeholder="Write a note or paste code…" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="row meta"><span id="meter"></span><span id="state"></span></div>
+  </section>
+  <div class="actions"><button id="new">New</button><button id="save">Save here</button><button id="download" class="mint">Download</button></div>
+</main>
+<main id="study" hidden>
+  <section id="empty">
+    <h2>Explore a saved experiment</h2>
+    <p>In Solo, use F8 → Saved runs, choose a slot and save it. Open F2, select its file under m14 and choose Export. Transfer that file to your phone, then tap Open file.</p>
+    <p>Compatible with M14 binary runs and full 32,768-row M14 CSV files. M13 files also supported.</p>
+    <button id="example">Try sample data</button>
+  </section>
+  <div id="inspection" hidden>
+    <section class="map">
+      <div class="row"><h2 id="runname"></h2><b id="tick"></b></div>
+      <div class="row meta"><span id="stats"></span><span id="shape">32 × 16</span></div>
+      <canvas id="grid" width="768" height="768" aria-label="Node magnitude heatmap. Tap a node or use the controls below." tabindex="0"></canvas>
+      <div class="row meta"><span>Quiet</span><i></i><span id="scale"></span></div>
+      <div class="row"><button id="pin">Pin reference</button><button id="delta" disabled>Difference</button></div><small id="ref"></small>
+      <div class="row choice"><button id="prev" aria-label="Previous node">−</button><label for="node">Node</label><input type="number" id="node" min="0" max="511"><button id="next" aria-label="Next node">+</button><button id="peak">Peak</button></div>
+    </section>
+    <section class="values">
+      <div class="row"><h2 id="nodeTitle"></h2><span>Q16.16</span></div>
+      <div class="row meta"><span>Channel</span><span>Raw</span><span>Decimal</span></div>
+      <div id="channels"></div>
+      <details><summary id="linkCount"></summary><p id="links"></p></details>
+    </section>
+    <div class="actions"><button id="csv" class="mint">Download CSV</button></div>
+  </div>
+</main>
+<main id="saved" hidden>
+  <section>
+    <h2>Saved text</h2>
+    <p>Saved in this browser on this port. Download a copy before clearing browser data.</p>
+    <div id="list"></div>
+  </section>
+</main>
+<footer>
+  <details>
+    <summary>Transfer files with Solo</summary>
+    <p>Use F2 → Export on the Windows VM. Move the exported file to Android, then tap Open file. The companion reads it in this browser.</p>
+    <p>To send text back, tap Download. Move the copy to Windows and use F2 → Import, then Save disk. Small plain ASCII text under 8,192 bytes works best in the Solo editor.</p>
+    <p>Text limit is 256 KiB. Binary M14 runs are read-only. Device-local storage is unencrypted.</p>
+  </details>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,243 @@
+MC-8 R17 Plus   /   Solo VM for Windows 11 x64
+================================================
+
+Open MC8_R17_Plus_Solo.exe. Extract the ZIP first if you downloaded
+the package. The unsigned EXE includes the desktop, guest OS, local AI
+and virtual machine. No terminal, ISO or separate emulator is needed.
+
+Where are the new tools?
+------------------------
+
+Click the small R17 next to HEX OS, click the R17 badge on Home or
+press Ctrl+Alt+R. You can also type R19 tools in Quick Find.
+
+  Expanded controls   Switch the panels in place. F1 to F12 now use
+                      the extended System Center views.
+  R17 controls        Restore the classic views and original Home.
+  Home widgets        Try the animated Home, movable cards and accents.
+  M14 Lab             Use all 512 nodes, 64 channels and 128 run slots.
+  VXi11               Use memory, plans, providers and ASM generation.
+  F7 Workbench        Write, step through and debug MC-8 programs.
+  File Explorer       Access split panes, ZIP and multi-select.
+  App Center          Build, inspect and install declarative apps.
+  Security Center     Manage permissions, profile disks, PIN and Vault.
+  Graphics            Choose resolution, software or Direct2D output.
+  X8 storage          Inspect compression or expand the disk.
+  Recovery            Access all 20 points, compare and save copies.
+
+Choosing an expanded tool activates the extended controls. Home widgets
+are a separate choice. Use the menu again to return to R17 controls.
+Fresh launches use the classic controls even if you saved a widget layout.
+A saved display resolution, experiments and file changes are independent
+of this switch. Ctrl+Alt+U still opens Sound.
+
+Using an existing data disk
+---------------------------
+
+1. In your previous release, save each file and named experiment. Click
+   Save disk, wait for confirmation, back up the data disk and close it.
+2. Launch Plus. Check the path in each import prompt. Personal looks
+   beside the EXE for MC8_HEX_Data.img first, then in the R17, R19, R18
+   and older profiles. Yes copies one selected disk. No skips that file.
+   Cancel exits without making a new disk. Skipping all starts a blank
+   256 MiB X8 volume. Import does not merge disks or their timelines.
+3. The Personal copy lives in the following separate location.
+   %LOCALAPPDATA%\MC8-R17-Plus\MC8_HEX_Data.img
+   Subsequent launches use that copy. X7 imports become X8. Keep the
+   original X7 disk for use in older releases or with the native ISO.
+4. F8 in the classic view reads M12 runs. For all run types choose
+   Ctrl+Alt+R > M14 Lab > Saved runs. Pages 1-32 hold M14, 33-48 hold
+   M13, 49-52 hold M12 and 53 holds M11. Restore, select a free M14
+   slot, then Save disk to make a full-size copy.
+
+One simulation, two views
+-------------------------
+
+The classic F8 grid shows the top-left 8 by 8 nodes and channels 0-15.
+It exports and saves 1,024 values in R17 format. M14 Lab exposes 32,768
+values and directed links. Switching panels keeps the simulation alive.
+Restoring an M12 run replaces the whole simulation and resets values
+outside that view. Save a full M14 run before restoring an older run.
+
+The VXi9 panel shares VXi11's local engine and chat. Ask about M12 node
+63 and M14 node 231 to inspect the same cell through each grid. Classic
+node numbers use eight columns. M14 uses 32. Choosing Generate ASM and
+confirming a draft opens the extended Workbench. Save disk keeps files
+after the VM closes. Use Save chat to keep conversations.
+
+First experiment
+----------------
+
+Press Ctrl+Alt+R and choose F7 Workbench. Click a source line to set a breakpoint
+and choose Run. Check R0 through R7, use Step or Continue, then choose
+M14 to see the effect of the program. Use Ask VXi11 for a summary.
+Save CSV opens Files. Select Export to save a copy to Windows.
+
+Save work inside each app, then choose Save disk. Wait for SAVED TO MC8
+DISK. The VM menu also offers Back up disk and Suspend or resume. A
+suspended VM stays in memory. Closing it ends the session.
+
+Expanded Home and System Center
+-------------------------------
+
+ Ctrl+Alt+H       Home                   Ctrl+Alt+K      Quick Find
+ Ctrl+Alt+C       System Center          Ctrl+Alt+S      Save disk
+ Ctrl+Alt+I       VXi11                  Ctrl+Alt+8      M14
+ Ctrl+Shift+F11   Full screen            Ctrl+Shift+F1   Built-in guide
+
+ F1   Performance    F5   Jobs          F9    Network
+ F2   Files          F6   Tests         F10   Event log
+ F3   Memory         F7   Workbench     F11   Storage
+ F4   Graphics       F8   M14           F12   Recovery
+
+Use Ctrl+Alt+R > Expanded controls for the tools listed above. Editors can
+use their own function keys. The keyboard follows the US layout.
+
+Choose Home widgets. Select desk 1, 2 or 3. Swap tiles or use Arrange.
+Swap widgets by
+dragging their titles. Drag the dividers to resize. Use a color swatch
+or Change scene to customize the landscape. Hover over a window on the
+bottom dock for a preview. Assistant previews are hidden. F10 opens the
+notification history. Search or filter warnings and export matches.
+
+F4 names desktops, links folders, changes themes and animation, and sets
+dock order and session restore. Cycle 1024 x 768, 1280 x 800, 1440 x 900
+and 1920 x 1080. Software output is the default. Select Output to try
+Direct2D hardware presentation for this session. It falls back to
+software on an error. MC-8 draws the desktop and 3D plots on the CPU.
+
+F1 shows the CPU history. F3 inspects records and changes the guest page
+pool between 640, 128 and 320 MiB. Host memory use also includes the
+framebuffer, apps, files and experiment history. F5 pauses, resumes and
+stops guest jobs. F6 runs tests and repairs a checkpoint. F9 shows
+guest adapter traffic. Its counters exclude separate AI provider calls.
+
+Security Center
+---------------
+
+Choose Ctrl+Alt+R > Security Center. Accounts > New account
+adds one of eight named local accounts. Select a name to switch disks.
+Save before switching. Personal, Workshop, Vault and each named account
+have independent disks and recovery histories under the same Windows
+sign-in. Only Personal offers legacy import. The other disks start blank.
+User01 through User08 folders correspond to User01.name through User08.name.
+Keep account names, disks and snapshot files together when backing up.
+
+Use Set PIN, confirm 4 to 12 digits, then Save disk. Lock now covers the
+guest screen. A PIN controls the interface only. Vault uses Windows DPAPI
+for the contents of its saved disk and checkpoints. It depends on your
+Windows credentials. Account names and disk metadata remain visible.
+Ordinary disks and exported files are unencrypted. Keep independent
+copies before testing Vault. A lost Windows profile can prevent recovery.
+
+Select a session permission to block or allow future AI provider calls,
+guest networking, the Windows clipboard or Windows file pickers. These
+switches reset on restart. They do not recall requests already sent.
+Verify checks the current disk save, package records and app memory maps.
+Only use trusted projects. The guest and board share one Windows process.
+
+Files
+-----
+
+F2 > Split opens another folder. Click the other pane or press Tab to
+swap. Drag across panes to copy. Select marks up to 64 items for batch
+actions. Find searches inside folders. Open with remembers file viewers.
+Restore deleted items from the Bin. Select SHA-256 or press Ctrl+I on a
+user file. Pin its digest to compare another file during this session.
+
+Import copies files into imports/ and normalizes names. Export creates
+a new Windows file. ZIP works with Store and Deflate, up to 512 members.
+The transfer limit is 8,192,000 bytes per file or archive and for its
+unpacked contents. Save edits before export. Use Ctrl+Shift+C and
+Ctrl+Shift+V for plain ASCII to and from Windows in supported editors.
+Regular Ctrl+C and Ctrl+V use the internal clipboard.
+
+Development Studio 2.0
+----------------------
+
+In F7, + Project starts a named project and + File adds a module. Each
+file runs independently. Click a tab twice to edit in Lite. Use the
+source highlighter, breakpoints, register panel and byte map. Send to
+Lab asks before replacing cells 0 to 7. Plot Nexus graphs the results.
+See sdk/Workbench.md for the tutorial. MC-8 ASM is a limited register
+language with 256 instructions and 2,048 ticks per run. It accepts no
+native x86 code. For a tiny example, enter the following three lines.
+
+ MOV R0, 10
+ SHL R0, 2
+ OR R0, 2
+
+The result in R0 should be 42.
+
+M14 Lab
+-------
+
+Select any of 512 nodes and 64 channels. Try Pulse, Snapshot, Run and
+Compare. The live grid spans 32,768 signed Q16.16 registers. Switch to
+3D and try Turn. Rewind within the 8,192-sample RAM history. The trace
+grows on demand and very dense histories can use over 1 GiB.
+
+Setup manages up to 128 directed links. Fork B, C and D adds comparison
+runs that advance alongside A. Use selects a control. Rewind ends
+comparisons. The sequencer sets a pulse count, spacing and magnitude
+breakpoint. Use Saved runs to keep one of 128 states. History remains
+in RAM. Export CSV writes all 32,768 values. Select m14 in F2 to export
+individual .bin or .csv files to Windows.
+
+VXi11
+-----
+
+Ask works offline. Try these requests.
+
+  remember Run Copper 42
+  recall copper
+  generate asm studio node 511 channel 63 steps 7
+  debug workbench
+  analyze M14
+  plan experiment
+  open workbench then m14 then files
+
+Review the proposed action before confirming. The local assistant uses
+specialized models, rules and MC-8 ASM templates. It offers eight opt-in
+pins. Forget pins clears them separately from saved chats. Use Save disk
+after pinning or clearing. Search chats finds archived conversations.
+
+Providers supports Ollama on this PC and optional OpenAI and Hugging Face
+models. Choose a service and model ID, enter a key if needed, review the
+prompt and confirm. Hosted services may charge for requests. Keep keys
+in the dedicated session-only field. Ollama needs a running local server
+and an installed model. Normal offline questions stay local.
+
+App Center 2.0 and the Android companion
+----------------------------------------
+
+Use New app or Remix in App Center. Five built-in tool types support
+conversion, plots, M14 scope, storage and channel differences. Review
+permissions, sample limits and report limits before installation.
+MCA packages configure the built-in views without loading external code.
+The ZIP includes the SDK and seven sample packages.
+
+The optional companion folder contains a phone browser editor, local
+document library and M14 comparison viewer. Copy it to Android and use
+Termux with Python installed. In that folder run sh start.sh and visit
+http://127.0.0.1:8180/ on the phone. Move files manually. See
+companion/README.md for instructions. Windows runs the Solo VM.
+
+X8 saves and recovery
+---------------------
+
+X8 has 16,384 records. A file can span multiple 8 KiB records. F11 shows
+packed and logical save sizes. Use Expand to 320 MiB to increase physical
+space for incompressible saves. Growth is permanent. The record count
+stays the same. File budget sets a separate soft limit.
+
+Autosave starts off. Choose F12 for 30 seconds, 2 minutes or 5 minutes.
+Save disk keeps your choice. Autosave skips unchanged data. Save named
+runs and chats explicitly. F12 maintains 20 rotating recovery points.
+Keep MC8_Base and MC8_Auto files together. Compare and Save copy preserve
+both file versions under separate names. Save disk to keep recovered files.
+Full Restore backs up the last committed disk and restarts Solo. Unsaved
+work will be lost. F6 can rebuild a checkpoint from a verified save.
+
+See TESTS.txt for release checks and limitations. This Windows build
+was produced on Linux and still needs live Windows and Android testing.
