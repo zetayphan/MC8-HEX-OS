@@ -1,0 +1,93 @@
+MC-8 R17 SOLO   /   RELEASE CHECKS
+Windows 11 x64 target    2026-12-26
+
+The host adapter exercised the compiled guest and board on Linux. The
+Windows APIs, display, dialogs, devices and clock used test doubles.
+Browser tests used local fixtures. No live Windows or Ollama test was
+performed. The PE file was inspected statically.
+
+Selected output from the release checks
+--------------------------------------
+PASS Microsoft x64 ABI via Linux GCC call adapters, UTF-16 and seven-argument calls
+PASS GUI PE, checksum with odd-length data, imports, IAT thunks, resources and relocation simulation
+PASS mixed objects, dead imports, 4096 relocated table entries, 512 MiB BSS, 32 MiB stack
+PASS malformed frames and unsupported destination port
+PASS configured DNS, ARP, TCP, 130037 outgoing and 220191 incoming bytes, window reopening and server FIN
+PASS intranet direct address, port 443 stream and client-initiated FIN
+PASS guest adapter restart, on-link ARP and second transfer
+PASS loopback only normal transfers
+PASS malformed frames and unsupported destination port
+PASS configured DNS, ARP, TCP, 130037 outgoing and 220191 incoming bytes, window reopening and server FIN
+PASS intranet direct address, port 443 stream and client-initiated FIN
+PASS guest adapter restart, on-link ARP and second transfer
+PASS loopback only forced short transfers of 71 bytes
+PASS Win64 stereo PCM queue, 1024 buffers with split mono loopback reads, no input before capture, reset and close
+PASS stereo-only input fallback, downmix and short output frames without stale tail
+PASS unavailable endpoints, rejected capture, prepare/queue errors, malformed frame, recovery and full-duplex teardown
+24 cases, 0 failed
+PASS simulated Solo window, 2996 aspect fits, centered BGRA, scaling, margins, mouse capture and release, wheel, extended keyboard, Alt shortcuts and focus loss
+PASS R17 Apps menu for six workspaces, editor scan codes, clipboard, save, run, navigation, step, undo, redo, breakpoint and help shortcuts
+PASS Desktop menu, VM disk save, all thirteen guest shortcuts, modifier release, focus recovery and modal command blocking
+PASS simulated Solo lifecycle, full screen, backup accept/cancel, Alt+F4 cancel, async stop and join, worker exit while minimized without input
+PASS direct boot, real 1024 x 768 guest framebuffer, original X7 blank hash
+PASS desktop menu shortcuts, dialog cancel, duplicate prevention, typing, Add note and X7 cold restart
+PASS guest app maps before and after the guarded workflow and 30 peer checks
+PASS six desktop applications, transfer of 512 cells, calculations, HXS, RTC, VXi8 inference
+PASS R17 PS/2 direct editing, selection, clipboard across Lite/Terminal/Nexus, undo, redo, save, run and debugger
+PASS R17 X7 files for draft/cache, Studio history, Lab sweep, Nexus pauses/settings and Omniverse 6D study
+PASS 40-window R17 desktop and unsaved document restored from an X7 session across a cold restart
+PASS vmprobe 17/17, selftest 30/30, 32 jobs, ELF64 demo
+PASS mouse travel, press, release, PS/2 scan codes, Alt shortcuts, independent windows
+PASS verified backup, persistent saved state and two cold restarts
+PASS R17 snapshot fallback after damage to newer test record
+PASS disk lock and preservation of wrong-size files
+PASS copy R16 disk into independent R17 profile, save, cold restart, original intact
+PASS copy R14 disk into independent R17 profile, save, cold restart, original intact
+PASS import from adjacent, R13 Solo, R12 Solo, R8 Solo and legacy profiles, cancel/decline and source preservation
+PASS guest soak routine, 361 samples across one simulated hour, synthetic clock
+PASS M12 independent 8x8 reference, all 16 channels, 131072 fixed-point words, signed differences and isolated self-test
+PASS 1024-point history wrap, five playback speeds, pause, rewind and branch
+PASS R16 migration with preserved grid, M12 slot replay, corruption rejection at every byte and non-destructive comparison
+PASS M12 toolbar, all 16 slots, draft protection, restore, compare, CSV and panel bounds
+PASS all twelve System Center tabs via PS/2 F1-F12 and mouse, distinct views, one window and VXi9 reuse
+PASS M12 node 63 channel 15, 4112-byte run and all 1024 CSV rows across chained X7 records
+PASS VXi9 live M12 readings and signed channel changes, calculator follow-up, Save Q&A and explicit chat archive
+PASS cold restart, confirmed M12 restore, VXi9 verification, chat resume and new arithmetic
+PASS VXi9 file content search, local summary, diagnostic help, unknown and multi-target rejection, preview cancel and confirm.
+PASS VXi9 node 63, channel 15, invalid-node rejection, peak analysis and multi-record chat serialization.
+PASS VXi9 multi-record cold restart, two non-overwriting archives and selection of prior saved conversation.
+PASS F2 import, folder drag, Bin, restore and byte-identical 64,000-byte export across two cold restarts
+PASS four saves, three rotating checkpoints, cancel, restore, exact safety copy, restart and generation 5
+PASS damaged, incomplete and absent records excluded, existing volume unchanged
+PASS Home drag and drop, scene change, three desks, per-desk layout and cold launch of newly pinned Notes
+PASS Solo startup samples and stereo routing, no capture at boot
+PASS Solo PS/2 controls, test signal, WAV playback, mute and unmute, 96000 exact input samples, X7 commit
+PASS Solo cold restart and recorded WAV replay, unavailable microphone reported without saving input
+PASS  HTTP guest DNS, GET, chunked HTML and title, find, link, save and offline reopen
+PASS TLS rejected before HTTP request, Untrusted certificate
+PASS explicit relative redirect, fragment removal and HTTPS downgrade refusal
+PASS  TLSv1.3 guest DNS, GET, chunked HTML and title, find, link, save and offline reopen
+PASS  TLSv1.2 guest DNS, GET, chunked HTML and title
+PASS TLS rejected before HTTP request, Certificate name mismatch
+PASS RSA TLSv1.2 guest DNS, GET, chunked HTML and title
+PASS direct WAV, audio src and nested source links, no automatic fetch or playback
+PASS chunked 288044-byte WAV, web go 1, explicit play, pause and resume, mixed PCM and exact X7 save
+PASS offline browser reopen and sample-identical WAV replay after restart
+PASS loopback HTTPS with test CA, HTML audio src, MP3 download, stereo decode, rate conversion and exact X7 save
+PASS release Windows x64 GUI, ASLR, NX, checksum, no overlay, 32 MiB stack, manifest and VXi8 checkpoint
+PASS 5712 relocations, 128 Windows imports across ten DLLs, no privileged board I/O instructions detected
+SHA-256 d17369c999c8cd7369733e8e34b3f35476870a2b2c41e0d6c709d1efc02df996
+
+Additional checks that ran separately
+--------------------------------------
+PASS F2 import and export of empty, plain text, UTF-8 and 8,192,000-byte
+     files. A file one byte larger was rejected. The original source and
+     an existing export destination were preserved.
+PASS Simulated Ollama requests. No calls at startup, in normal chat or
+     on cancel. Checked approved prompt, escaped JSON, split replies,
+     no automatic execution of returned text, missing server, 302 and 404.
+PASS Actual R16 and R17 guest builds with isolated simulated profiles.
+     Original disk unchanged. All 264 M11 registers mapped into M12 at
+     tick 18. All 760 new registers started at zero. Reopened both disks.
+PASS X7 split MP3 stereo playback and distinct 48 kHz output channels.
+PASS Clean rebuild from packaged source with an identical executable.

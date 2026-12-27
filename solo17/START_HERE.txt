@@ -1,0 +1,98 @@
+MC-8 R17   /   Solo VM for Windows 11 x64
+==========================================
+
+First launch
+------------
+Extract the ZIP and open MC8_R17_Solo.exe. The standalone EXE also works
+on its own. It starts the MC-8 desktop directly, without a terminal, QEMU,
+an ISO or an installer. The program is unsigned.
+
+To carry your work over from R16, save your disk and close R16 first. On
+the first launch of R17, check the path in the prompt. Choose Yes for
+your R16 disk. Solo copies that disk into a new R17 profile. No skips the
+displayed disk and Cancel exits. A disk beside the EXE is offered first.
+If you skip every disk, Solo creates a fresh 72 MiB image.
+
+The active disk and recovery files live in
+%LOCALAPPDATA%\MC8-R17-Solo\
+
+Check for Disk on in the upper right. Choose Save disk before you exit and
+wait for the save confirmation. Keep an independent copy of important work
+with the VM closed. The disk, backups and saved chats are unencrypted.
+
+Getting around
+--------------
+Home lets you drag one tile over another to swap them. Choose Arrange to
+see all 16 choices and move one into the first eight. Each of the three
+desktops has its own pins and scene. Change scene switches the landscape.
+Use Save disk to keep changes. Click Notifications for the session log.
+
+Ctrl+Alt+H   Home                 Ctrl+Alt+K   Quick Find
+Ctrl+Alt+S   Save disk            Ctrl+Alt+C   System Center
+Ctrl+Alt+I   VXi9                 Ctrl+Alt+8   M12
+Ctrl+Shift+F11   Full screen      Ctrl+Shift+F1   Built-in guide
+
+At Home or in System Center, select tabs or use the function keys.
+Some editors keep their own function-key shortcuts.
+
+ F1   Monitor       F5   Jobs          F9   Network
+ F2   Files         F6   Tests        F10   Log
+ F3   Memory        F7   Studio       F11   Storage
+ F4   Graphics      F8   M12          F12   Recovery
+
+F2   Files and Windows transfer
+-------------------------------
+Select an item to preview it. Use Copy, Cut, Paste, Rename and New folder,
+or drag it onto a folder. Delete moves items to the Bin. Open the Bin to
+restore a file. Save a draft before moving or exporting the edited file.
+
+Import copies a Windows file into imports/ on the guest disk. File names
+are normalized. Use Save disk after importing. To send a file back, select
+it and choose Export. Pick a new name, since existing Windows files are
+never overwritten. The transfer limit is 8,192,000 bytes per file, subject
+to available guest space. Small plain ASCII files can be edited directly.
+Other imports may open in a media viewer or as a binary preview.
+
+F8   M12
+--------
+Select a node and channel. Choose Pulse, then Run. Adjust the tick rate,
+pause and step back through up to 1,024 recorded states. Snapshot marks
+a comparison point for the current experiment. The map holds 64 nodes
+with 16 channels each. Saved runs offers 16 slots and Export CSV creates
+a guest file. Use F2 to export that CSV to Windows.
+
+To migrate a saved M11 run, open Saved runs and select page 5. Restore
+the R16 run and confirm. Save it in an M12 slot on pages 1 to 4, then
+choose Save disk. The original M11 run stays available.
+
+VXi9
+----
+Choose Ask VXi9. Try "open Paint", "explain diagnostics", "M12 node 42",
+"find text report" or "summarize notes.txt". Review app actions before
+confirming. Save chat archives up to 16 turns. Confirm and use Save disk.
+Resume reopens a saved chat. Save Q&A creates a separate text file.
+
+VXi9 uses the original VXi8 text model, a new navigation model and local
+tools. Optional Ollama requires a separate server and an installed model
+on the Windows PC. Enter "ollama" for help. Review the prompt and select
+Send prompt to submit it to 127.0.0.1 on port 11434. Only the model name,
+current prompt and generation settings are included. The local service
+controls any further processing.
+
+F12   Recovery
+--------------
+Save disk also creates a recovery point. Solo keeps three rotating save
+points. There is no timed autosave. A recovery point covers saved disk
+contents. Keep experiments and chats using their own Save controls first.
+
+Choose Restore on the desired generation and confirm. Restoring discards
+unsaved changes, creates a verified 72 MiB safety copy of the current disk
+and restarts Solo. Allow extra disk space for copies. The separate Backup
+button makes a full backup of the committed disk on demand.
+
+Release checks
+--------------
+The guest was exercised on Linux using simulated Windows services. The
+Windows x64 executable was inspected and rebuilt byte for byte. Live
+Windows display, device, file dialog and Ollama behavior remain untested.
+Use trusted files and projects. This program hosts the MC-8 guest only.
